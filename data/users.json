@@ -1,0 +1,22 @@
+{
+    "users": [
+        {
+            "email": "sunkarimaheswari123@gmail.com",
+            "password": "Maheswari@1234",
+            "periods": [
+                {
+                    "start_date": "2025-09-27",
+                    "end_date": "2025-10-02",
+                    "flow": "Medium",
+                    "mood": "Tired"
+                },
+                {
+                    "start_date": "2025-09-26",
+                    "end_date": "2025-10-01",
+                    "flow": "Medium",
+                    "mood": "Happy"
+                }
+            ]
+        }
+    ]
+}

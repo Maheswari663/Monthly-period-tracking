@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Period Tracker Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+  <h1>Welcome, {{ user }} 💖</h1>
+
+  {% if notification %}
+  <div class="notification">{{ notification }}</div>
+  {% endif %}
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(event,'period')">📅 Period Info</button>
+    <button class="tab-btn" onclick="openTab(event,'charts')">📊 Charts</button>
+    <button class="tab-btn" onclick="openTab(event,'yoga')">🧘 Yoga & Tips</button>
+    <button class="tab-btn" onclick="openTab(event,'calendar')">🗓️ Calendar</button>
+  </div>
+
+  <!-- Period Info Tab -->
+  <div id="period" class="tab-content" style="display:block;">
+    <div class="card" style="text-align:center;">
+      <a href="/add_period" class="button">➕ Add Period Entry</a>
+    </div>
+
+    <div class="card">
+      <h2>Last Period Info 🌸</h2>
+      {% if periods %}
+        <p><strong>Start:</strong> {{ periods[-1].start_date }} | <strong>End:</strong> {{ periods[-1].end_date }}</p>
+        <p><strong>Flow:</strong> {{ periods[-1].flow }} | <strong>Mood:</strong> {{ periods[-1].mood }}</p>
+      {% else %}
+        <p>No data yet. Add your first period! 💕</p>
+      {% endif %}
+      <h3>Predictions 🌙</h3>
+      {% if next_period %}
+        <p><strong>Next Period:</strong> {{ next_period.date() }}</p>
+        <p><strong>Ovulation:</strong> {{ ovulation.date() }}</p>
+        <p><strong>Fertile Window:</strong> {{ fertile_window[0].date() }} to {{ fertile_window[1].date() }}</p>
+      {% else %}
+        <p>Enter your first period to see predictions! 🌸</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Average Stats 📊</h2>
+      {% if avg_cycle and avg_period %}
+        <p><strong>Average Cycle Length:</strong> {{ avg_cycle }} days</p>
+        <p><strong>Average Period Length:</strong> {{ avg_period }} days</p>
+      {% else %}
+        <p>Not enough data to calculate averages.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Period History 📅</h2>
+      {% if periods %}
+        <table>
+          <tr><th>#</th><th>Start</th><th>End</th><th>Flow</th><th>Mood</th></tr>
+          {% for p in periods %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ p.start_date }}</td>
+            <td>{{ p.end_date }}</td>
+            <td>{{ p.flow }}</td>
+            <td>{{ p.mood }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <p>No history available.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Charts Tab -->
+  <div id="charts" class="tab-content">
+    <div class="card">
+      <h2>Mood Tracker😊</h2>
+      <canvas id="moodcharts"></canvas>
+    </div>
+    <div class="card">
+      <h2>Flow Tracker💧</h2>
+      <canvas id="flowcharts"></canvas>
+    </div>
+  </div>
+
+  <!-- Yoga & Daily Tips Tab -->
+  <div id="yoga" class="tab-content">
+    <div class="card">
+      <h2>🌿 Daily Health & Yoga Tip</h2>
+      <div class="carousel">
+        <button onclick="prevTip()">⬅</button>
+        <div class="tip-slide">
+          <img id="tipImage" src="{{ url_for('static', filename='images/yoga1.jpg') }}" alt="Daily Tip">
+          <p id="tipText">Take 10 minutes every morning for deep breathing exercises 🧘‍♀️</p>
+        </div>
+        <button onclick="nextTip()">➡</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🧘‍♀️ Yoga Exercises</h2>
+      <div class="yoga-gallery">
+        <div class="yoga-item">
+          <img src="{{ url_for('static', filename='images/yoga.png') }}" alt="Yoga Pose">
+          <p>YOGA FOR REGULARITY PERIODS 🐱🐮</p>
+        </div>
+        <div class="yoga-item">
+          <img src="{{ url_for('static', filename='images/exercise.png') }}" alt="Exercise">
+          <p>YOGA FOR RELAXATION & STRESS RELIEF 🧘‍♀️</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Tab -->
+  <div id="calendar" class="tab-content">
+    <div class="card">
+      <h2>Cycle Calendar 📅</h2>
+      <div style="text-align:center; margin-bottom:10px;">
+        <button onclick="prevMonth()">⬅ Prev</button>
+        <button onclick="nextMonth()">Next ➡</button>
+      </div>
+      <div id="calendarDiv"></div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin:20px;">
+    <a href="/logout" class="button">🚪 Logout</a>
+  </div>
+
+  <!-- Hidden JSON data -->
+  <script id="moodData" type="application/json">{{ mood_counts|tojson }}</script>
+  <script id="flowData" type="application/json">{{ flow_counts|tojson }}</script>
+  <script id="periodsData" type="application/json">{{ periods|tojson }}</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  
+
+</div>
+</body>
+</html>

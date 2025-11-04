@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Period Entry</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin:0;
+  }
+  .card {
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    width:350px;
+    text-align:center;
+  }
+  h2 { color:#e75480; }
+  input, select {
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+  }
+  button {
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#e75480;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  button:hover { background:#ff6f91; }
+  a { text-decoration:none; display:block; margin-top:15px; color:#e75480; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>➕ Add Period Entry</h2>
+    <form method="POST">
+      <input type="date" name="start_date" required><br>
+      <input type="date" name="end_date" required><br>
+      <select name="flow">
+        <option value="Light">🌸 Light</option>
+        <option value="Medium">💮 Medium</option>
+        <option value="Heavy">🌹 Heavy</option>
+      </select><br>
+      <select name="mood">
+        <option value="Happy">😊 Happy</option>
+        <option value="Sad">😢 Sad</option>
+        <option value="Irritable">😡 Irritable</option>
+        <option value="Tired">🥱 Tired</option>
+      </select><br><br>
+      <button type="submit">Save</button>
+    </form>
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+  </div>
+</body>
+</html>

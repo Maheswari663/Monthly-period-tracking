@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Period Tracker - Login/Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #e75480;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      background: #e75480;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff6f91;
+    }
+    .switch {
+      margin-top: 10px;
+      color: #555;
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+  <script>
+    function toggleForm(form) {
+      document.getElementById('loginForm').style.display = (form === 'login') ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = (form === 'register') ? 'block' : 'none';
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- Login Form -->
+    <div id="loginForm">
+      <h2>Login</h2>
+      <form method="POST" action="/">
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <div class="switch" onclick="toggleForm('register')">
+        New user? Register here
+      </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" style="display:none;">
+      <h2>Register</h2>
+      <form method="POST" action="/register">
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Register</button>
+      </form>
+      <div class="switch" onclick="toggleForm('login')">
+        Already have an account? Login
+      </div>
+    </div>
+  </div>
+</body>
+</html>

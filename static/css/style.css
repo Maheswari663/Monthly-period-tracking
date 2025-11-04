@@ -1,0 +1,159 @@
+/* ===== General ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 95%;
+  max-width: 900px;
+  margin: auto;
+  padding: 10px;
+}
+
+/* ===== Headings ===== */
+h1 {
+  color: #e75480;
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+h2 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+
+/* ===== Tabs ===== */
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.tab-btn {
+  flex: 1 1 48%;
+  padding: 8px 5px;
+  margin: 2px;
+  border: none;
+  border-radius: 10px 10px 0 0;
+  background: #e75480;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.tab-btn.active {
+  background: #ff6f91;
+}
+
+.tab-content { display: none; }
+
+/* ===== Cards ===== */
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* ===== Buttons ===== */
+a.button, button {
+  display: inline-block;
+  padding: 8px 15px;
+  margin-top: 8px;
+  background: #e75480;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+a.button:hover, button:hover { background: #ff6f91; }
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+table, th, td { border: 1px solid #ddd; }
+
+th, td { padding: 5px; text-align: center; }
+
+th { background: #f8c1d0; }
+
+/* ===== Notification ===== */
+.notification {
+  background: #ffe0e0;
+  padding: 8px;
+  border-radius: 10px;
+  margin: 8px 0;
+  color: #e75480;
+  font-weight: bold;
+}
+
+/* ===== Yoga Gallery ===== */
+.yoga-gallery {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.yoga-item img {
+  width: 140px;
+  border-radius: 12px;
+  transition: transform 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.yoga-item img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.yoga-item p { font-size: 0.8rem; margin-top: 5px; }
+
+/* ===== Daily Tip Carousel ===== */
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.carousel .tip-slide {
+  text-align: center;
+}
+
+.carousel img {
+  width: 150px;
+  border-radius: 10px;
+}
+
+.carousel button {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:600px){
+  .tabs { flex-direction: column; }
+  .tab-btn { flex: 1 1 100%; font-size: 0.85rem; }
+  .carousel img { width: 120px; }
+  .yoga-item img { width: 120px; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1rem; }
+  table, th, td { font-size: 0.7rem; }
+  a.button, button { font-size: 0.8rem; padding: 6px 10px; }
+}
